@@ -1,256 +1,475 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" class="scroll-smooth">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="" />
-    <meta name="author" content="" />
-    <title>Portfolio - Caesarico Ariaundhi B</title>
+    <meta name="description" content="Portofolio Caesarico Ariaundhi Bethananda - Web Developer & Sistem Informasi (Semarang)" />
+    <meta name="author" content="Caesarico Ariaundhi Bethananda" />
+    <title>Portfolio | Caesarico Ariaundhi Bethananda</title>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
-    <!-- Font Awesome icons (free version)-->
+
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
     <script src="https://use.fontawesome.com/releases/v5.15.4/js/all.js" crossorigin="anonymous"></script>
-    <!-- Google fonts-->
-    <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet"
-        type="text/css" />
-    <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" type="text/css" />
-    <!-- Core theme CSS (includes Bootstrap)-->
-    <link href="css/styles.css" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        slatebg: '#0b1120',
+                        cardbg: '#111827',
+                        accent: '#38bdf8',
+                        accent2: '#34d399',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b1120;
+            color: #e2e8f0;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 35%),
+                radial-gradient(circle at 85% 25%, rgba(52, 211, 153, 0.08), transparent 35%);
+        }
+        .glass-card {
+            background: rgba(17, 24, 39, 0.78);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 16px 32px -12px rgba(2, 6, 23, 0.75);
+        }
+    </style>
 </head>
 
-<body id="page-top">
-    <!-- Navigation-->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
-        <a class="navbar-brand js-scroll-trigger" href="#page-top">
-            <span class="d-block d-lg-none">Caesarico Ariaundhi Bethananda</span>
-            <span class="d-none d-lg-block"><img class="img-fluid img-profile mx-auto mb-2"
-                    src="assets/img/pas_foto.jpg" alt="..." /></span>
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive"
-            aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><span
-                class="navbar-toggler-icon"></span></button>
-        <div class="collapse navbar-collapse" id="navbarResponsive">
-            <ul class="navbar-nav">
-                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#tentang_saya">Tentang Saya</a></li>
-                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#pengalaman">Pengalaman</a></li>
-                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#pendidikan">Pendidikan</a></li>
-                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#kemampuan">Kemampuan</a></li>
-                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#projek_sistem">Projek Sistem</a></li>
-                <li class="nav-item"><a class="nav-link js-scroll-trigger" href="#publikasi_media">Publikasi Media</a>
-                </li>
-            </ul>
+<body id="page-top" class="antialiased selection:bg-sky-400/30 selection:text-sky-200">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#page-top" class="flex items-center gap-3 group">
+                <img src="assets/img/pas_foto.jpg" alt="Caesarico Ariaundhi Bethananda"
+                    class="w-9 h-9 rounded-full object-cover ring-2 ring-sky-400/60 group-hover:ring-emerald-400 transition" />
+                <span class="font-bold tracking-tight text-white text-sm sm:text-base">
+                    Caesarico<span class="text-sky-400">.dev</span>
+                </span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                <a href="#tentang_saya" class="hover:text-sky-400 transition">Tentang Saya</a>
+                <a href="#pengalaman" class="hover:text-sky-400 transition">Pengalaman</a>
+                <a href="#pendidikan" class="hover:text-sky-400 transition">Pendidikan</a>
+                <a href="#kemampuan" class="hover:text-sky-400 transition">Kemampuan</a>
+                <a href="#projek_sistem" class="hover:text-sky-400 transition">Projek Sistem</a>
+                <a href="#publikasi_media" class="hover:text-sky-400 transition">Publikasi Media</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" aria-label="Toggle Menu"
+                class="md:hidden p-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <i class="fas fa-bars text-lg"></i>
+            </button>
         </div>
-    </nav>
-    <!-- Page Content-->
-    <div class="container-fluid p-0">
-        <!-- tentang_saya-->
-        <section class="resume-section" id="tentang_saya">
-            <div class="resume-section-content">
-                <h2 class="mb-0">
-                    Caesarico Ariaundhi Bethananda
-                </h2>
-                <div class="subheading mb-5">
-                    Tinggal di Kota Semarang, Jawa Tengah
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 px-4 py-3 space-y-2 text-sm">
+            <a href="#tentang_saya" class="block py-1.5 text-slate-300 hover:text-sky-400">Tentang Saya</a>
+            <a href="#pengalaman" class="block py-1.5 text-slate-300 hover:text-sky-400">Pengalaman</a>
+            <a href="#pendidikan" class="block py-1.5 text-slate-300 hover:text-sky-400">Pendidikan</a>
+            <a href="#kemampuan" class="block py-1.5 text-slate-300 hover:text-sky-400">Kemampuan</a>
+            <a href="#projek_sistem" class="block py-1.5 text-slate-300 hover:text-sky-400">Projek Sistem</a>
+            <a href="#publikasi_media" class="block py-1.5 text-slate-300 hover:text-sky-400">Publikasi Media</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Hero / Tentang Saya -->
+        <section id="tentang_saya" class="py-16 sm:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-8 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-xs font-mono">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Web Developer · Kota Semarang, Jawa Tengah
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                        Caesarico Ariaundhi Bethananda
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Latar pendidikan terakhir saya adalah mahasiswa lulusan <span class="text-white font-semibold">Universitas Semarang</span> pada tahun 2021 dengan predikat <span class="text-emerald-300 font-semibold">cumlaude 3,5 tahun</span> dengan IPK <span class="text-sky-300 font-semibold">3,73</span>. Saat ini saya bekerja di <span class="text-white font-semibold">PT. Multindo Auto Finance</span> pada bagian staff web developer.
+                    </p>
+
+                    <!-- Action & Social Links -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="https://wa.me/628979792573" target="_blank"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-sm transition shadow-lg shadow-sky-500/20">
+                            <i class="fab fa-whatsapp text-base"></i> Hubungi Saya
+                        </a>
+                        <a href="https://www.linkedin.com/in/caesarico-ariaundhi-bethananda-9b03081b4/" target="_blank"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-card text-slate-200 hover:text-white text-sm font-medium">
+                            <i class="fab fa-linkedin-in text-sky-400"></i> LinkedIn
+                        </a>
+                        <a href="https://www.instagram.com/caesaricoab/" target="_blank"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-card text-slate-200 hover:text-white text-sm font-medium">
+                            <i class="fab fa-instagram text-pink-400"></i> Instagram
+                        </a>
+                        <a href="mailto:caesariko1000@gmail.com"
+                            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass-card text-slate-200 hover:text-white text-sm font-medium">
+                            <i class="far fa-envelope text-emerald-400"></i> Email
+                        </a>
+                    </div>
                 </div>
-                <p class="lead mb-5">
-                    Latar pendidikan terakhir saya adalah mahasiswa lulusan Universitas Semarang pada tahun 2021 dengan predikat cumlaude 3,5
-                    tahun dengan IPK 3,73. Saat ini saya bekerja di PT.Multindo Auto Finance pada bagian staff web developer
-                </p>
-                <div class="social-icons">
-                    <a class="social-icon" target="_blank"
-                        href="https://www.linkedin.com/in/caesarico-ariaundhi-bethananda-9b03081b4/"><i
-                            class="fab fa-linkedin-in"></i></a>
-                    <a class="social-icon" target="_blank" href="https://www.instagram.com/caesaricoab/"><i
-                            class="fab fa-instagram"></i></a>
-                    <a class="social-icon" target="_blank" href="https://wa.me/628979792573"><i
-                            class="fab fa-whatsapp"></i></a>
-                    <a class="social-icon" target="_blank" href="mailto:caesariko1000@gmail.com"><i
-                            class="far fa-envelope"></i></a>
+
+                <!-- Profile Card -->
+                <div class="lg:col-span-4">
+                    <div class="glass-card rounded-2xl p-6 text-center space-y-4">
+                        <img src="assets/img/pas_foto.jpg" alt="Foto Profil Caesarico Ariaundhi Bethananda"
+                            class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl object-cover mx-auto ring-2 ring-sky-400/40 shadow-xl" />
+                        <div>
+                            <p class="text-white font-bold text-lg">Caesarico A. Bethananda</p>
+                            <p class="text-slate-400 text-sm">Sistem Informasi · Semarang</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-800 text-left">
+                            <div class="bg-slate-900/80 rounded-xl p-3">
+                                <p class="text-xs text-slate-400">IPK Kelulusan</p>
+                                <p class="text-lg font-bold text-sky-400 font-mono">3.73/4.00</p>
+                            </div>
+                            <div class="bg-slate-900/80 rounded-xl p-3">
+                                <p class="text-xs text-slate-400">Predikat</p>
+                                <p class="text-base font-bold text-emerald-400">Cumlaude</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
-        <hr class="m-0" />
-        <!-- pengalaman-->
-        <section class="resume-section" id="pengalaman">
-            <div class="resume-section-content">
-                <h2 class="mb-5">Pengalaman</h2>
-                
-                  <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                    <div class="flex-grow-1">
-                        <h3 class="mb-0">Staff Web Developer</h3>
-                        <div class="subheading mb-3">PT. Multindo Auto Finance</div>
+
+        <!-- Pengalaman -->
+        <section id="pengalaman" class="py-14 border-t border-slate-800/70">
+            <div class="mb-8">
+                <span class="font-mono text-xs uppercase tracking-wider text-sky-400">Riwayat Kerja</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Pengalaman</h2>
+            </div>
+
+            <div class="space-y-5">
+                <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <h3 class="text-xl font-bold text-white">Staff Web Developer</h3>
+                        <p class="text-sky-400 font-medium">PT. Multindo Auto Finance</p>
                     </div>
-                    <div class="flex-shrink-0"><span class="text-primary">Januari 2021 - Sekarang 2021</span></div>
+                    <span class="inline-block self-start font-mono text-xs px-3 py-1.5 rounded-lg bg-sky-500/10 text-sky-300 border border-sky-400/20">
+                        Januari 2021 - Sekarang 2021
+                    </span>
                 </div>
-                
-                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                    <div class="flex-grow-1">
-                        <h3 class="mb-0">Junior Web Developer</h3>
-                        <div class="subheading mb-3">Bengkel Arsip</div>
-                        <p>Pada saya bekerja di Bengkel Arsip membuat perancangan sistem, membuat desain sistem, membuat
-                            sistem, mengelola sistem dan mengelola database untuk kebutuhan Bengkel Arsip.
+
+                <div class="glass-card rounded-2xl p-6 flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                    <div class="space-y-2 max-w-3xl">
+                        <h3 class="text-xl font-bold text-white">Junior Web Developer</h3>
+                        <p class="text-sky-400 font-medium">Bengkel Arsip</p>
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Saat bekerja di Bengkel Arsip, saya melakukan perancangan sistem, membuat desain sistem, membangun sistem, mengelola sistem, serta mengelola database untuk kebutuhan Bengkel Arsip.
                         </p>
                     </div>
-                    <div class="flex-shrink-0"><span class="text-primary">Mei 2021 - Juli 2021</span></div>
-                </div>
-                </div>
-            </div>
-        </section>
-        <hr class="m-0" />
-        <!-- pendidikan-->
-        <section class="resume-section" id="pendidikan">
-            <div class="resume-section-content">
-                <h2 class="mb-5">Pendidikan</h2>
-                <div class="d-flex flex-column flex-md-row justify-content-between mb-5">
-                    <div class="flex-grow-1">
-                        <h3 class="mb-0">Universitas Semarang (USM)</h3>
-                        <div class="subheading mb-3">Sistem Informasi</div>
-                        <p>Lulus 3.5 tahun dan IPK 3.73 dari 4.00 dengan predikat Cumlaude</p>
-                    </div>
-                    <div class="flex-shrink-0"><span class="text-primary">Febuari 2021</span></div>
-                </div>
-                <div class="d-flex flex-column flex-md-row justify-content-between">
-                    <div class="flex-grow-1">
-                        <h3 class="mb-0">SMKN 8 Semarang</h3>
-                        <div class="subheading mb-3">Rekayasa Perangkat Lunak</div>
-                        <div>Lulus pada tahun 2017</div>
-                    </div>
-                    <div class="flex-shrink-0"><span class="text-primary">2017</span></div>
+                    <span class="inline-block self-start font-mono text-xs px-3 py-1.5 rounded-lg bg-emerald-500/10 text-emerald-300 border border-emerald-400/20">
+                        Mei 2021 - Juli 2021
+                    </span>
                 </div>
             </div>
         </section>
-        <hr class="m-0" />
-        <!-- kemampuan-->
-        <section class="resume-section" id="kemampuan">
-            <div class="resume-section-content">
-                <h2 class="mb-5">kemampuan</h2>
-                <ul class="fa-ul mb-0">
-                    <li>
-                        <span class="fa-li"><i class="fas fa-check"></i></span>
-                        MySQL
-                    </li>
-                    <li>
-                        <span class="fa-li"><i class="fas fa-check"></i></span>
-                        PHP
-                    </li>
-                    <li>
-                        <span class="fa-li"><i class="fas fa-check"></i></span>
-                        HTML
-                    </li>
-                    <li>
-                        <span class="fa-li"><i class="fas fa-check"></i></span>
-                        CSS
-                    </li>
-                    <li>
-                        <span class="fa-li"><i class="fas fa-check"></i></span>
-                        Javascript
-                    </li>
-                    <li>
-                        <span class="fa-li"><i class="fas fa-check"></i></span>
-                        Fotografi
-                    </li>
-                    <li>
-                        <span class="fa-li"><i class="fas fa-check"></i></span>
-                        Lightroom
-                    </li>
-                </ul>
-        </section>
-        <hr class="m-0" />
-        <!-- projek_sistem-->
-        <section class="resume-section" id="projek_sistem">
-            <div class="resume-section-content">
-                <h2 class="mb-5">Projek Sistem</h2>
 
-                <ul class="fa-ul mb-0">
-                    <li>
-                        <a href="https://tumbasdaging.com/" target="_blank">
-                            <img src="https://img.icons8.com/ios/30/000000/webpage.png" /> E-Commerce Tumbas Daging
-                        </a>
-                    </li>
-                    <li>
-                        <!-- <a href="" target="_blank"> -->
-                        <img src="https://img.icons8.com/ios/30/000000/webpage.png" /> Sistem Penilaian Pelayanan di BPN
-                        Kabupaten Semarang Berbasis WEB
-                        <!-- </a> -->
-                    </li>
-                    <li>
-                        <!-- <a href="" target="_blank"> -->
-                        <img src="https://img.icons8.com/ios/30/000000/webpage.png" /> Sistem Koperasi Kementerian Agama
-                        <!-- </a> -->
-                    </li>
-                    <li>
-                        <!-- <a href="" target="_blank"> -->
-                        <img src="https://img.icons8.com/ios/30/000000/webpage.png" /> Sistem Toko Buku
-                        <!-- </a> -->
-                    </li>
-                </ul>
+        <!-- Pendidikan -->
+        <section id="pendidikan" class="py-14 border-t border-slate-800/70">
+            <div class="mb-8">
+                <span class="font-mono text-xs uppercase tracking-wider text-sky-400">Akademik</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Pendidikan</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md">Februari 2021</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white pt-1">Universitas Semarang (USM)</h3>
+                        <p class="text-sky-400 font-medium">Sistem Informasi</p>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Lulus 3.5 tahun dan IPK 3.73 dari 4.00 dengan predikat Cumlaude.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded-md">2017</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white pt-1">SMKN 8 Semarang</h3>
+                        <p class="text-sky-400 font-medium">Rekayasa Perangkat Lunak</p>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Lulus pada tahun 2017.
+                        </p>
+                    </div>
+                </div>
             </div>
         </section>
-        <hr class="m-0" />
-        <!-- publikasi_media-->
-        <section class="resume-section" id="publikasi_media">
-            <div class="resume-section-content">
-                <h2 class="mb-5">Publikasi Media</h2>
-                <ul class="fa-ul mb-0">
-                    <li>
-                        <a class="text-black" href="https://jateng.tribunnews.com/2021/02/02/mahasiswa-ftik-usm-ciptakan-aplikasi-jual-beli-daging-segar"
-                            target="_blank">
-                            <img src="https://img.icons8.com/ios/30/000000/news.png" />
-                            Mahasiswa FTIK USM Ciptakan Aplikasi Jual Beli Daging Segar - <b class="text-primary">www.jateng.tribunnews.com</b>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="text-black" href="https://www.suaramerdeka.com/ekonomi/pr-04118694/tingkatkan-kualitas-usaha-mj-komputer-pakai-sistem-pendukung-keputusan" target="_blank">
-                            <img src="https://img.icons8.com/ios/30/000000/news.png" />
-                            Tingkatkan Kualitas Usaha, MJ Komputer Pakai Sistem Pendukung Keputusan - <b class="text-primary">www.suaramerdeka.com</b>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="text-black" href="https://aboutsemarang.id/mahasiswa-usm-ciptakan-aplikasi-jual-beli-daging/"
-                            target="_blank">
-                            <img src="https://img.icons8.com/ios/30/000000/news.png" />
-                            Mahasiswa USM Ciptakan Aplikasi Jual Beli Daging - <b class="text-primary">www.aboutsemarang.id</b>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="text-black" href="https://www.kontenjateng.com/info-jateng/pr-65507390/mahasiswa-ftik-usm-buat-aplikasi-pembelian-daging-segar?page=all"
-                            target="_blank">
-                            <img src="https://img.icons8.com/ios/30/000000/news.png" />
-                            Mahasiswa FTIK USM Buat Aplikasi Pembelian Daging Segar - <b class="text-primary">www.kontenjateng.com</b>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="text-black" href="https://metrosemarang.com/belanja-di-tumbasdaging-com-yuk-70737" target="_blank">
-                            <img src="https://img.icons8.com/ios/30/000000/news.png" />
-                            Belanja di tumbasdaging.com Yuk…! - <b class="text-primary">www.metrosemarang.com</b>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="text-black" href="https://suarabaru.id/2021/02/02/mahasiswa-ftik-usm-buat-aplikasi-pembelian-daging-segar/" target="_blank">
-                            <img src="https://img.icons8.com/ios/30/000000/news.png" />
-                            Mahasiswa FTIK USM Buat Aplikasi Pembelian Daging Segar - <b class="text-primary">www.suarabaru.id</b>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="text-black" href="https://jatengtoday.com/mahasiswa-usm-bantu-sumber-rezeki-pasarkan-daging-via-e-commerce-68382" target="_blank">
-                            <img src="https://img.icons8.com/ios/30/000000/news.png" />
-                            Mahasiswa USM Bantu Sumber Rezeki Pasarkan Daging via e-commerce - <b class="text-primary">www.jatengtoday.com</b>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="text-black" href="https://www.patinews.com/mj-komputer-gunakan-sistem-pendukung-keputusan-untuk-meningkatkan-kualitas-usaha/" target="_blank">
-                            <img src="https://img.icons8.com/ios/30/000000/news.png" />
-                            MJ Komputer Gunakan Sistem Pendukung Keputusan Untuk Meningkatkan Kualitas Usaha - <b class="text-primary">www.patinews.com</b>
-                        </a>
-                    </li>
-                </ul>
+
+        <!-- Kemampuan -->
+        <section id="kemampuan" class="py-14 border-t border-slate-800/70">
+            <div class="mb-8">
+                <span class="font-mono text-xs uppercase tracking-wider text-sky-400">Keahlian</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Kemampuan</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fas fa-code text-sky-400"></i> Web & Database Development
+                    </h3>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-slate-200 font-medium">
+                            <i class="fas fa-check text-emerald-400 mr-1.5 text-xs"></i>HTML
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-slate-200 font-medium">
+                            <i class="fas fa-check text-emerald-400 mr-1.5 text-xs"></i>CSS
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-slate-200 font-medium">
+                            <i class="fas fa-check text-emerald-400 mr-1.5 text-xs"></i>Javascript
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-slate-200 font-medium">
+                            <i class="fas fa-check text-emerald-400 mr-1.5 text-xs"></i>PHP
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-slate-200 font-medium">
+                            <i class="fas fa-check text-emerald-400 mr-1.5 text-xs"></i>MySQL
+                        </span>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fas fa-camera text-emerald-400"></i> Visual & Creative
+                    </h3>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-slate-200 font-medium">
+                            <i class="fas fa-check text-sky-400 mr-1.5 text-xs"></i>Fotografi
+                        </span>
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700/80 text-sm text-slate-200 font-medium">
+                            <i class="fas fa-check text-sky-400 mr-1.5 text-xs"></i>Lightroom
+                        </span>
+                    </div>
+                </div>
             </div>
         </section>
-    </div>
-    <!-- Bootstrap core JS-->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Core theme JS-->
-    <script src="js/scripts.js"></script>
+
+        <!-- Projek Sistem -->
+        <section id="projek_sistem" class="py-14 border-t border-slate-800/70">
+            <div class="mb-8">
+                <span class="font-mono text-xs uppercase tracking-wider text-sky-400">Karya & Aplikasi</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Projek Sistem</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <a href="https://tumbasdaging.com/" target="_blank"
+                    class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-4 group">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                            <i class="fas fa-shopping-bag text-lg"></i>
+                        </div>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300">
+                            Website <i class="fas fa-external-link-alt ml-1 text-[10px]"></i>
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white group-hover:text-sky-400 transition">
+                            E-Commerce Tumbas Daging
+                        </h3>
+                        <p class="text-xs text-slate-400 font-mono mt-1">tumbasdaging.com</p>
+                    </div>
+                </a>
+
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-sky-400">
+                            <i class="fas fa-laptop-code text-lg"></i>
+                        </div>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">
+                            Sistem Web
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">
+                            Sistem Penilaian Pelayanan di BPN Kabupaten Semarang Berbasis WEB
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-emerald-400">
+                            <i class="fas fa-database text-lg"></i>
+                        </div>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">
+                            Sistem Informasi
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">
+                            Sistem Koperasi Kementerian Agama
+                        </h3>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center text-amber-400">
+                            <i class="fas fa-book text-lg"></i>
+                        </div>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">
+                            Aplikasi Web
+                        </span>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white">
+                            Sistem Toko Buku
+                        </h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Publikasi Media -->
+        <section id="publikasi_media" class="py-14 border-t border-slate-800/70 pb-20">
+            <div class="mb-8">
+                <span class="font-mono text-xs uppercase tracking-wider text-sky-400">Liputan Pers</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Publikasi Media</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <a href="https://jateng.tribunnews.com/2021/02/02/mahasiswa-ftik-usm-ciptakan-aplikasi-jual-beli-daging-segar" target="_blank"
+                    class="glass-card rounded-xl p-4 flex items-start justify-between gap-4 group">
+                    <div class="space-y-1">
+                        <p class="text-xs font-mono text-sky-400">www.jateng.tribunnews.com</p>
+                        <h3 class="text-sm sm:text-base font-semibold text-slate-100 group-hover:text-sky-400 transition">
+                            Mahasiswa FTIK USM Ciptakan Aplikasi Jual Beli Daging Segar
+                        </h3>
+                    </div>
+                    <i class="fas fa-arrow-up-right-from-square text-slate-500 group-hover:text-sky-400 text-xs mt-1 shrink-0"></i>
+                </a>
+
+                <a href="https://www.suaramerdeka.com/ekonomi/pr-04118694/tingkatkan-kualitas-usaha-mj-komputer-pakai-sistem-pendukung-keputusan" target="_blank"
+                    class="glass-card rounded-xl p-4 flex items-start justify-between gap-4 group">
+                    <div class="space-y-1">
+                        <p class="text-xs font-mono text-sky-400">www.suaramerdeka.com</p>
+                        <h3 class="text-sm sm:text-base font-semibold text-slate-100 group-hover:text-sky-400 transition">
+                            Tingkatkan Kualitas Usaha, MJ Komputer Pakai Sistem Pendukung Keputusan
+                        </h3>
+                    </div>
+                    <i class="fas fa-external-link-alt text-slate-500 group-hover:text-sky-400 text-xs mt-1 shrink-0"></i>
+                </a>
+
+                <a href="https://aboutsemarang.id/mahasiswa-usm-ciptakan-aplikasi-jual-beli-daging/" target="_blank"
+                    class="glass-card rounded-xl p-4 flex items-start justify-between gap-4 group">
+                    <div class="space-y-1">
+                        <p class="text-xs font-mono text-sky-400">www.aboutsemarang.id</p>
+                        <h3 class="text-sm sm:text-base font-semibold text-slate-100 group-hover:text-sky-400 transition">
+                            Mahasiswa USM Ciptakan Aplikasi Jual Beli Daging
+                        </h3>
+                    </div>
+                    <i class="fas fa-external-link-alt text-slate-500 group-hover:text-sky-400 text-xs mt-1 shrink-0"></i>
+                </a>
+
+                <a href="https://www.kontenjateng.com/info-jateng/pr-65507390/mahasiswa-ftik-usm-buat-aplikasi-pembelian-daging-segar?page=all" target="_blank"
+                    class="glass-card rounded-xl p-4 flex items-start justify-between gap-4 group">
+                    <div class="space-y-1">
+                        <p class="text-xs font-mono text-sky-400">www.kontenjateng.com</p>
+                        <h3 class="text-sm sm:text-base font-semibold text-slate-100 group-hover:text-sky-400 transition">
+                            Mahasiswa FTIK USM Buat Aplikasi Pembelian Daging Segar
+                        </h3>
+                    </div>
+                    <i class="fas fa-external-link-alt text-slate-500 group-hover:text-sky-400 text-xs mt-1 shrink-0"></i>
+                </a>
+
+                <a href="https://metrosemarang.com/belanja-di-tumbasdaging-com-yuk-70737" target="_blank"
+                    class="glass-card rounded-xl p-4 flex items-start justify-between gap-4 group">
+                    <div class="space-y-1">
+                        <p class="text-xs font-mono text-sky-400">www.metrosemarang.com</p>
+                        <h3 class="text-sm sm:text-base font-semibold text-slate-100 group-hover:text-sky-400 transition">
+                            Belanja di tumbasdaging.com Yuk…!
+                        </h3>
+                    </div>
+                    <i class="fas fa-external-link-alt text-slate-500 group-hover:text-sky-400 text-xs mt-1 shrink-0"></i>
+                </a>
+
+                <a href="https://suarabaru.id/2021/02/02/mahasiswa-ftik-usm-buat-aplikasi-pembelian-daging-segar/" target="_blank"
+                    class="glass-card rounded-xl p-4 flex items-start justify-between gap-4 group">
+                    <div class="space-y-1">
+                        <p class="text-xs font-mono text-sky-400">www.suarabaru.id</p>
+                        <h3 class="text-sm sm:text-base font-semibold text-slate-100 group-hover:text-sky-400 transition">
+                            Mahasiswa FTIK USM Buat Aplikasi Pembelian Daging Segar
+                        </h3>
+                    </div>
+                    <i class="fas fa-external-link-alt text-slate-500 group-hover:text-sky-400 text-xs mt-1 shrink-0"></i>
+                </a>
+
+                <a href="https://jatengtoday.com/mahasiswa-usm-bantu-sumber-rezeki-pasarkan-daging-via-e-commerce-68382" target="_blank"
+                    class="glass-card rounded-xl p-4 flex items-start justify-between gap-4 group">
+                    <div class="space-y-1">
+                        <p class="text-xs font-mono text-sky-400">www.jatengtoday.com</p>
+                        <h3 class="text-sm sm:text-base font-semibold text-slate-100 group-hover:text-sky-400 transition">
+                            Mahasiswa USM Bantu Sumber Rezeki Pasarkan Daging via e-commerce
+                        </h3>
+                    </div>
+                    <i class="fas fa-external-link-alt text-slate-500 group-hover:text-sky-400 text-xs mt-1 shrink-0"></i>
+                </a>
+
+                <a href="https://www.patinews.com/mj-komputer-gunakan-sistem-pendukung-keputusan-untuk-meningkatkan-kualitas-usaha/" target="_blank"
+                    class="glass-card rounded-xl p-4 flex items-start justify-between gap-4 group">
+                    <div class="space-y-1">
+                        <p class="text-xs font-mono text-sky-400">www.patinews.com</p>
+                        <h3 class="text-sm sm:text-base font-semibold text-slate-100 group-hover:text-sky-400 transition">
+                            MJ Komputer Gunakan Sistem Pendukung Keputusan Untuk Meningkatkan Kualitas Usaha
+                        </h3>
+                    </div>
+                    <i class="fas fa-external-link-alt text-slate-500 group-hover:text-sky-400 text-xs mt-1 shrink-0"></i>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-800/80 py-6 text-center text-xs text-slate-400">
+        <p>© Caesarico Ariaundhi Bethananda · Semarang, Jawa Tengah</p>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+    </script>
 </body>
 
 </html>
